@@ -1,4 +1,4 @@
-import { motionQuery, withMotion } from "./shared.js";
+import { motionQuery } from "./shared.js";
 
 const consoleElement = document.querySelector("#arch-console");
 const nodes = [...consoleElement.querySelectorAll("[data-node]")];
@@ -135,38 +135,11 @@ flowSelect.addEventListener("change", () => {
 motionQuery.addEventListener("change", stopFlow);
 window.addEventListener("pagehide", stopFlow);
 
+consoleElement
+  .querySelector(".gallery-scroll, .arch-diagram-scroll")
+  ?.setAttribute("data-cursor", "Drag");
+document.querySelector(".gallery-scroll")?.setAttribute("data-cursor", "Drag");
 selectNode(nodes[0].dataset.node, false);
 selectTab(0);
 consoleElement.querySelector(".arch-controls").hidden = false;
 consoleElement.querySelector(".arch-demo").hidden = false;
-
-withMotion(() => {
-  const gsap = window.gsap;
-  gsap.from(".project-hero h1", {
-    y: 25,
-    opacity: 0,
-    duration: 0.8,
-    ease: "power4.out",
-  });
-  gsap.from(".display-banner h2", {
-    y: 16,
-    opacity: 0,
-    duration: 0.6,
-    scrollTrigger: {
-      trigger: ".display-banner",
-      start: "top 92%",
-    },
-  });
-  gsap.from(".case-feature-list li", {
-    x: -25,
-    opacity: 0,
-    stagger: 0.06,
-    scrollTrigger: { trigger: ".case-feature-list", start: "top 90%" },
-  });
-  gsap.from(".arch-console", {
-    y: 30,
-    opacity: 0,
-    duration: 0.7,
-    scrollTrigger: { trigger: ".arch-console", start: "top 92%" },
-  });
-});

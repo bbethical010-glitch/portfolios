@@ -68,6 +68,8 @@ const pages = [
       "Pratham Pandey is a first-semester BCom student and multidisciplinary builder creating apps, backends, videos, and business models.",
     body: home(manifest),
     script: "home",
+    styles: ["home"],
+    page: "home",
   },
   {
     path: "about/index.html",
