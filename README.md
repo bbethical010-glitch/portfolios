@@ -1,9 +1,12 @@
 # Pratham Pandey portfolio
 
-A six-page, broadsheet-inspired portfolio with plain HTML, CSS, and JavaScript.
-Navigation, project cards, case studies, and architecture explanations are
-pre-rendered. JavaScript adds the modal menu, swipe selector, architecture
-walkthroughs, and optional GSAP/Lenis motion.
+A six-page, editorial ink-and-paper portfolio with plain HTML, CSS, and
+JavaScript. Navigation, project cards, case studies, and architecture
+explanations are pre-rendered. JavaScript adds the modal menu, swipe selector,
+architecture walkthroughs, and the motion layer: a once-per-session ink splash,
+the home hero's letter-by-letter name, cut-out portrait, ink spotlight and
+project books, a self-writing note, scroll reveals, marquee banners, a custom
+cursor, and ink page transitions.
 
 ## Preview
 
@@ -28,12 +31,14 @@ npm run preview
 | `js/config.js`                | Build-time personal/project content, external links, architecture nodes, edges, and example paths |
 | `scripts/pages.mjs`           | Shared shell, home/about copy, and case-study templates                                           |
 | `scripts/build.mjs`           | Validates project relationships and generates the six HTML pages                                  |
-| `js/shared.js`                | Modal menu, page transitions, scroll progress, and optional smooth scrolling                      |
-| `js/home.js`                  | Progressive swipe-card and keyboard interactions                                                  |
+| `js/shared.js`                | Modal menu, page transitions, cursor, header, entrances, scroll reveals, and smooth scrolling     |
+| `js/home.js`                  | Splash, hero entrance, spotlight, project books, the self-writing note, and the swipe cards       |
+| `js/motion.js`                | A small spring used by pointer-driven motion, independent of GSAP                                 |
 | `js/project.js`               | Keyboard-accessible architecture controls and illustrative walkthroughs                           |
 | `css/tokens.css`              | Canonical visual tokens, base styles, and shared shell                                            |
 | `css/themes.css`              | Project-specific portfolio themes                                                                 |
 | `css/pages.css`               | Components and responsive page layouts                                                            |
+| `css/home.css`                | Home hero composition, project books, the note to tomorrow, and the splash                        |
 | `site.config.json`            | Default deployment base path and optional absolute site URL                                       |
 | `assets/images/manifest.json` | Generated image dimensions and responsive WebP variants                                           |
 
@@ -61,6 +66,8 @@ npm run build
 
 The image task uses Sharp to generate 320/640px WebP screenshot variants and
 480/960px portrait variants (capped at the original width), plus a manifest.
+`assets/images/pratham-cutout.png` is a transparent cut-out of `pratham-1.jpg`
+for the home hero; its WebP variants keep the transparency.
 Gallery images have dimensions, responsive sources, and native lazy loading.
 The five 640px screenshot variants total **155,958 bytes**, compared with
 **1,377,164 bytes** for the originals: approximately **89% smaller**. This is an
@@ -87,7 +94,9 @@ Convertix's violet palette is a portfolio presentation choice.
 - Reduced motion uses the static project grid and untimed example-flow summaries.
   Changing the preference at runtime cancels/reverts motion.
 - Core navigation and controls also work if animation libraries fail to load.
-- Content paints immediately; entrance effects do not require a blocking loader.
+- Entrance states are hidden only after JavaScript runs, and an inline timer
+  releases them within 2.5 seconds regardless. The home splash plays once per
+  session, never takes the pointer, and any key or press skips it.
 - Shared heading line heights and restrained letter spacing keep display text
   legible across pages. Card typography scales with its container, and section
   banners remain in view rather than scrolling their text off-screen.
@@ -150,7 +159,7 @@ the missing URL, so assets and recovery links must resolve correctly even at
 ## Dependencies and retained references
 
 Runtime libraries are vendored locally: GSAP **3.12.5**, ScrollTrigger **3.12.5**,
-and Lenis **1.1.18**. Google Fonts supplies the editorial typefaces, with local
+and Lenis **1.1.18**. Google Fonts supplies Inter, Figtree, and IBM Plex Mono, with local
 system fallbacks. There are no runtime npm dependencies; the lockfile pins
 development tools. Update vendored libraries intentionally and rerun browser
 checks after replacing them.

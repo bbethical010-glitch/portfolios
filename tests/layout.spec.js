@@ -27,7 +27,7 @@ for (const width of [320, 390, 768, 1024, 1440]) {
       const issues = await page.evaluate(() => {
         const issues = [];
         const selectors =
-          "h1,h2,h3,h4,.footer__headline,.next-project,.swipe-card__art span,.project-grid__art,.hero-stamp";
+          "h1,h2,h3,h4,.footer__headline,.next-project,.swipe-card__art span,.project-grid__art,.book-caption__row";
         for (const element of document.querySelectorAll(selectors)) {
           if (!element.checkVisibility() || element.closest("[inert]"))
             continue;
@@ -58,8 +58,8 @@ for (const width of [320, 390, 768, 1024, 1440]) {
         const pairs = [
           [".project-hero h1", ".project-hero__tagline"],
           [".project-hero__tagline", ".facts"],
-          [".hero-statement h2", ".hero-statement p"],
-          [".hero-word:first-child", ".hero-word:last-child"],
+          [".hero-intro__roles", ".hero-intro__headline"],
+          [".hero-intro__headline", ".hero-intro__description"],
         ];
         for (const [firstSelector, secondSelector] of pairs) {
           const first = document.querySelector(firstSelector),
@@ -71,6 +71,19 @@ for (const width of [320, 390, 768, 1024, 1440]) {
           range.selectNodeContents(second);
           if (bottom > range.getBoundingClientRect().top + 1)
             issues.push(`${firstSelector} touches ${secondSelector}`);
+        }
+        // The giant name's lines hug their capitals, so their element boxes are
+        // the ink itself; text ranges would also count the font's unused ascent
+        // and descent, which capitals never fill.
+        const first = document.querySelector(".hero-name__first");
+        const last = document.querySelector(".hero-name__last");
+        if (first && last) {
+          const a = first.getBoundingClientRect();
+          const b = last.getBoundingClientRect();
+          if (a.bottom > b.top + 1 && a.right > b.left && b.right > a.left)
+            issues.push("hero name lines collide");
+          if (a.height < parseFloat(getComputedStyle(first).fontSize) * 0.7)
+            issues.push("hero name line cuts its capitals");
         }
         return issues;
       });

@@ -332,6 +332,9 @@ test("nested 404 pages recover at root and repository bases without JavaScript",
     for (const javaScriptEnabled of [false, true]) {
       const context = await browser.newContext({ javaScriptEnabled });
       const page = await context.newPage();
+      await page.route("https://fonts.googleapis.com/**", (route) =>
+        route.fulfill({ contentType: "text/css", body: "" }),
+      );
       const failures = [];
       page.on("response", (response) => {
         if (
