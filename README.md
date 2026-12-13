@@ -140,8 +140,9 @@ tests, and source design references are excluded from the published artifact.
 
 ### Other static hosts or branch-based Pages
 
-Set `basePath` in `site.config.json` to `/` for a root deployment or
-`/repository-name/` for repository Pages. Optionally set `url` to the complete
+`site.config.json` sets `basePath` to `/portfolio/`, matching the live
+branch-based Pages site at https://pratham07work-cyber.github.io/portfolio/.
+Use `/` for a root deployment or `/repository-name/` for another repository. Optionally set `url` to the complete
 public site base URL to generate canonical and absolute Open Graph image URLs.
 Then regenerate and publish the HTML and runtime assets.
 
